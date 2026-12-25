@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omarito, polyglot creator</title>
+<meta name="description" content="Omar Aliyev, 20, from Almaty. 81.9M followers, tourism ambassador of Kazakhstan. He pulls a flag and speaks its language.">
+<link rel="canonical" href="https://omarito.com/"><link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://omarito.com/"><meta property="og:title" content="Omarito, polyglot creator"><meta property="og:description" content="Omar Aliyev, 20, from Almaty. 81.9M followers, tourism ambassador of Kazakhstan. He pulls a flag and speaks its language."><meta property="og:image" content="https://omarito.com/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@500;700&family=Unbounded:wght@600;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@900&text=%E4%BD%A0%E5%A5%BD&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@900&text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600..900&display=swap">
+<style>
+:root{color-scheme:light;--bgc:#00AFCA;--h:Unbounded,Verdana,sans-serif;--ink:#111;--word:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#00AFCA;color:var(--ink);font:500 18px/1.5 Onest,Arial,sans-serif;overflow-x:clip;transition:color .5s}
+h1,h2{font-family:var(--h);margin:0;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+a{color:inherit}
+.fix{position:fixed;inset:0;height:100vh;height:100lvh;pointer-events:none;transform:translateZ(0)}
+#bg2{clip-path:circle(0 at 50% 50%)}
+#globe{width:100%;height:100%;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding:0 34px;border:0;background:#111;color:#fff;font:700 20px Onest,Arial,sans-serif;text-decoration:none;cursor:pointer;pointer-events:auto;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}.btn:active{transform:translateY(2px)}
+:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px #111}
+nav{position:fixed;z-index:9;top:0;left:0;right:0;display:flex;align-items:center;gap:clamp(16px,2.2vw,32px);padding:18px max(4vw,18px);font-weight:700}
+nav{transition:background .3s}nav.on{background:var(--bgc);padding-block:10px}
+nav b{font:800 24px var(--h);margin-right:auto}
+nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}nav a.k{background:#111;color:#fff;padding:10px 20px}
+:root:lang(kk){--h:Montserrat,Verdana,sans-serif}
+#links{display:flex;align-items:center;gap:clamp(14px,2vw,30px)}
+#lg{display:flex;border:2px solid currentColor}
+#lg button{min-width:42px;min-height:42px;padding:0 6px;border:0;background:none;color:inherit;font:700 15px Onest,Arial,sans-serif;cursor:pointer}
+#lg button[aria-pressed=true]{background:#111;color:#fff}
+#menu{display:none;width:46px;height:46px;border:0;background:#111;padding:12px;cursor:pointer;flex-direction:column;justify-content:space-between}
+#menu i{display:block;height:3px;background:#fff}
+#call i{font-style:normal}
+@media(max-width:1040px){nav{gap:12px}#menu{display:flex}#links{display:none;position:absolute;left:0;right:0;top:100%;background:#111;color:#fff;flex-direction:column;align-items:stretch;gap:0;padding:6px max(4vw,18px) 18px}#nav.open #links{display:flex}#links a{padding:14px 0;font-size:20px;border-bottom:1px solid #444}#links a.k{background:#FFCD00;color:#111;padding:14px 18px;margin-top:14px;border:0;text-align:center}}
+@media(max-width:400px){nav b{font-size:21px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="preload" as="fetch" crossorigin href="earth.json"><link rel="preload" as="image" href="img/omar-3d.webp">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js">
+</head>
+<body>
+<style>
+#hi{position:absolute;left:0;right:0;top:clamp(74px,11vh,120px);text-align:center;white-space:nowrap;font:900 clamp(60px,20vw,300px)/1 Unbounded,'Noto Sans SC','Noto Kufi Arabic',Verdana,sans-serif;letter-spacing:-.045em;color:var(--word)}
+#hi span{display:inline-block}
+#hi.go span{animation:up .7s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i)*55ms + .25s)}
+@keyframes up{from{transform:translateY(55%) scale(.6) rotate(-9deg);opacity:0}to{transform:none;opacity:1}}
+#man{position:absolute;right:4vw;bottom:-9vh;height:90vh;height:90lvh;width:auto}
+@media(max-width:760px){#hi{top:78px}#man{height:45vh;height:45lvh;right:-3vw;bottom:27vh}}
+</style>
+<div class="fix" id="bg"></div><div class="fix" id="bg2"></div>
+<div class="fix" id="wordbox"><div id="hi" lang="kk">SÄLEM</div></div>
+<div class="fix"><canvas id="globe" aria-label="3D Earth that turns to the chosen country" role="img"></canvas></div>
+<div class="fix" id="manbox"><img id="man" src="img/omar-3d.webp" alt="Omarito as a 3D cartoon character in sunglasses and a black leather jacket"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol><symbol id="i-instagram" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol><symbol id="i-youtube" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol><symbol id="i-go" viewBox="0 0 24 24"><path d="M7 4h13v13h-3V9.1L6.1 20 4 17.900 14.900 7H7z"/></symbol></svg>
+<nav id="nav"><b>Omarito</b><div id="links"><a href="#about" data-t="n1">About</a><a href="#numbers" data-t="n2">Numbers</a><a href="#regalia" data-t="n3">Recognition</a><a href="#trips" data-t="n4">Trips</a><a href="#shows" data-t="n5">Shows</a><a class="k" href="#brands" data-t="n6">For brands</a></div><div id="lg" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true" aria-label="English">EN</button><button type="button" data-l="kk" aria-pressed="false" aria-label="Қазақша">KZ</button><button type="button" data-l="ru" aria-pressed="false" aria-label="Русский">RU</button></div><button type="button" id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i></i><i></i><i></i></button></nav>
+
+<style>
+main{position:relative;z-index:1;pointer-events:none}
+section{min-height:100vh;padding:112px max(4vw,18px) 64px;position:relative}
+section h2{font-size:clamp(31px,4.7vw,68px);font-weight:800;max-width:13em}
+#hero{display:flex;flex-direction:column;justify-content:flex-end;gap:22px;min-height:100svh;padding-bottom:0;padding-inline:0}
+#card{width:min(500px,calc(100% - 36px));margin-left:max(4vw,18px)}
+#what{display:inline-block;background:#111;color:#fff;font-weight:700;padding:10px 18px}
+#who{background:#fff;color:#111;padding:22px 26px 24px}
+#who h1{font-size:clamp(38px,4.3vw,62px);line-height:1;font-weight:900}#who h2{font-size:clamp(18px,1.55vw,22px);line-height:1.25;font-weight:600;margin-top:10px}
+#who p{margin:12px 0 0}
+.two{display:flex}.two .btn{flex:1;padding:0 14px}
+.btn.y{background:#FFCD00;color:#111}
+#strip{list-style:none;margin:0;padding:12px max(4vw,18px);background:#111;color:#fff;display:flex;align-items:stretch;justify-content:space-between;gap:12px 14px}
+#strip li{font-size:15px;line-height:1.3;align-self:center}
+#strip li.so{flex:1 1 0;max-width:270px;align-self:stretch}
+#strip b{display:block;font:800 clamp(17px,1.6vw,24px)/1.2 var(--h);letter-spacing:-.02em}
+#strip a{display:flex;align-items:center;gap:12px;height:100%;min-height:68px;padding:8px 14px;background:#fff;color:#111;text-decoration:none;font-weight:700;pointer-events:auto;transition:background .2s,transform .2s}
+#strip a:hover{background:#FFCD00;transform:translateY(-4px)}
+#strip a svg{width:30px;height:30px;flex:none;fill:currentColor}
+#strip a svg:last-child{width:18px;height:18px;margin-left:auto}
+@media(max-width:760px){#hero{gap:12px}#who{padding:14px 18px 16px}#who h1{font-size:36px}#who h2{margin-top:6px;font-size:17px}#who p{font-size:16px;line-height:1.35;margin-top:6px}#what{font-size:16px;padding:7px 14px}.two .btn{min-height:56px;font-size:17px}#strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;padding:8px 18px 10px}#strip li{grid-column:span 7;font-size:13px}#strip li:nth-child(4){grid-column:span 5;order:0}#strip li:nth-child(n+4){align-self:start;font-size:11.5px;white-space:nowrap}#strip li:nth-child(n+4) b{font-size:14px}#strip li.so{grid-column:span 4;max-width:none}#strip b{font-size:15px}#strip .so b{font-size:14px;white-space:nowrap;letter-spacing:-.04em}:root:not(:lang(en)) #strip .so b{font-size:12.5px}#strip a{min-height:52px;padding:6px 5px;gap:5px}#strip a svg{width:20px;height:20px}#strip a svg:last-child{display:none}}
+</style>
+<main>
+<section id="hero"><div id="card"><div id="what" aria-live="polite">Sälem is “hello” in Kazakh</div><div id="who"><h1 data-t="h1">Omarito</h1><h2 data-t="h2">Polyglot creator with 81.9M followers</h2><p data-t="h3">Omar Aliyev, 20, from Almaty. He pulls a random flag and speaks the language of that country.</p></div><div class="two"><button class="btn" id="pull" type="button" data-t="h4">Pull a flag</button><a class="btn y" href="#brands" data-t="h5">Work together</a></div></div>
+<ul id="strip"><li class="so"><a href="https://www.tiktok.com/@omari.to" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tiktok"/></svg><span><b data-t="f1">61.2M</b>TikTok</span><svg aria-hidden="true"><use href="#i-go"/></svg></a></li><li class="so"><a href="https://www.instagram.com/omari.too/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg><span><b data-t="f2">9.9M</b>Instagram</span><svg aria-hidden="true"><use href="#i-go"/></svg></a></li><li class="so"><a href="https://www.youtube.com/@Omari_to" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-youtube"/></svg><span><b data-t="f3">8.26M</b>YouTube</span><svg aria-hidden="true"><use href="#i-go"/></svg></a></li><li><b data-t="f4">#23 in the world</b><span data-t="f5">on TikTok, Sept 2026</span></li><li><b data-t="f6">Tourism ambassador</b><span data-t="f7">of Kazakhstan</span></li></ul></section>
+
+<style>
+#about{display:grid;align-items:center}
+#about .l{max-width:min(860px,56%)}
+#about h2{max-width:none;font-size:clamp(40px,5.8vw,96px);line-height:1.04}
+@media(max-width:900px){#about{display:block;padding-top:58vh;min-height:0;padding-bottom:56px}#about .l{max-width:none;background:#FFCD00;padding:22px 18px;margin:0 -18px}}
+</style>
+<section id="about"><div class="l"><h2 data-t="a1">One flag the whole world understands</h2></div></section>
+
+<style>
+#numbers h2{max-width:none;font-size:clamp(29px,3.7vw,54px)}
+#numbers .g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,90px);margin-top:34px}
+.r{display:grid;grid-template-columns:112px minmax(0,1fr) 92px;gap:14px;align-items:center;padding:8px 0;font-weight:700;font-size:20px}
+.r{text-decoration:none;pointer-events:auto}.r[href]:hover span:first-child{text-decoration:underline}.r i{display:block;height:34px;background:#fff}.r:first-child i{background:#FFCD00}
+#big{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 30px}
+#big li{border-top:3px solid #fff;padding-top:14px;line-height:1.35}
+#big b{display:block;font:800 clamp(24px,2.7vw,40px)/1.15 var(--h);letter-spacing:-.02em;color:#FFCD00}
+.src{font-size:14px;margin:26px 0 0;max-width:90ch}
+@media(max-width:900px){#numbers{padding-top:53vh}#numbers .g,#lc{display:contents}#numbers{display:flex;flex-direction:column}#numbers h2{order:2;background:#2F45B5;margin:0 -18px;padding:22px 18px 10px}#bars{order:3;background:#2F45B5;margin:0 -18px;padding:6px 18px}#big{order:4;grid-template-columns:repeat(2,minmax(0,1fr));background:#2F45B5;margin:0 -18px;padding:16px 18px}.src{order:5;background:#2F45B5;margin:0 -18px;padding:10px 18px}.r{font-size:17px;grid-template-columns:88px minmax(0,1fr) 78px}}
+</style>
+<section id="numbers"><h2 data-t="b1">81.9M followers on five platforms</h2>
+<div class="g"><div id="lc"><div id="bars"></div><ul id="big"><li><b data-t="b2">312.9M</b><span data-t="b3">TikTok views in 28 days</span></li><li><b data-t="b4">82M</b><span data-t="b5">Instagram views in 30 days</span></li><li><b data-t="b6">871M</b><span data-t="b7">TikTok likes in total</span></li><li><b data-t="b8">80.1%</b><span data-t="b9">of TikTok viewers are 18‑34</span></li></ul></div></div>
+<p class="src" data-t="b10">Followers and likes as of 25 December 2026; Snapchat and Threads as of October 2026. Views and audience: TikTok Analytics, 20 September – 17 October, and Instagram Insights, 30 days to 18 October 2026. Audiences may overlap across platforms.</p></section>
+
+<style>
+#gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.2vw,18px);margin-top:32px;pointer-events:auto}
+#gal button,#reg .cm{display:block;padding:0;border:0;background:#111;color:#fff;font:inherit;text-align:left;cursor:zoom-in}
+#gal button{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
+#gal img{display:block;width:100%;aspect-ratio:.82;object-fit:cover;transition:opacity .2s}
+#gal button:hover img{opacity:.88}
+#gal span{display:block;padding:12px 14px 14px;font-weight:700;font-size:17px;line-height:1.3}
+#reg{list-style:none;margin:clamp(28px,4vw,52px) 0 0;padding:0;pointer-events:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,64px)}
+#reg>li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 20px;padding:19px 0 24px;border-top:3px solid #111}
+#reg li:has(.th){grid-template-columns:84px minmax(0,1fr) 104px}
+#reg .th{width:104px;height:104px;object-fit:cover;object-position:50% 12%}
+#reg li:has(.cm),#reg li:has(.tp){grid-column:1/-1;grid-template-columns:84px minmax(0,1fr) minmax(0,440px);align-items:start}
+.tp{list-style:none;margin:0;padding:0;border:3px solid #111;font-weight:700;font-size:18px}
+.tp li{display:flex;align-items:center;gap:16px;padding:11px 16px}.tp i{font:800 18px var(--h);width:34px}.tp s{margin-left:auto;text-decoration:none}
+.tp .me{background:#FFCD00;padding-block:16px;font-size:22px}.tp .me i{font-size:22px}
+#reg .cm{background:none;border:3px solid #111}#reg .cm img{display:block;width:100%}
+#reg q{display:block;margin:10px 0 8px;font-weight:700;font-size:20px;line-height:1.4;max-width:26em;quotes:none}
+#reg a:has(+a){margin-right:10px}
+#reg em{font:800 20px/1.4 var(--h);color:#C3102F}
+#reg b{display:block;font:700 clamp(19px,1.75vw,25px)/1.25 var(--h);margin-bottom:5px}
+#zoom{padding:0;border:0;background:none;max-width:94vw;max-height:94vh;cursor:zoom-out}#zoom::backdrop{background:rgb(0 0 0/.86)}
+#zoom img{display:block;max-width:94vw;max-height:92vh;background:#fff}
+@media(max-width:760px){#gal{grid-template-columns:repeat(2,minmax(0,1fr))}#gal span{font-size:15px;padding:9px 10px 11px}#reg{grid-template-columns:minmax(0,1fr)}#reg>li,#reg li:has(.cm),#reg li:has(.tp){grid-template-columns:minmax(0,1fr)}#reg li:has(.th){grid-template-columns:minmax(0,1fr) 96px}#reg li:has(.th) em{grid-column:1/-1}#reg .th{width:96px;height:96px}#reg .cm,#reg .tp{margin-top:12px}}
+</style>
+<section id="regalia"><h2 data-t="c0">Titles and recognition</h2><div id="gal"><button type="button"><img src="img/ambassador.jpg" alt="Omarito holding his Tourism Ambassador certificate from Kazakh Tourism" style="object-position:50% 30%"><span data-t="c7">Tourism ambassador of Kazakhstan</span></button><button type="button"><img src="img/press.jpg" alt="Omarito at the lectern in the White House press briefing room" style="object-position:50% 50%"><span data-t="c8">White House press room</span></button><button type="button"><img src="img/whitehouse.jpg" alt="Omarito in front of the White House, with the American flag on the right" style="object-position:46% 75%"><span data-t="c6">At the White House, Washington</span></button><button type="button"><img src="img/qatar.jpg" alt="Omarito in traditional Qatari dress in front of Arabic calligraphy" style="object-position:52% 50%"><span data-t="c9">Qatar with Visit Qatar</span></button></div><ul id="reg">
+<li><em>2026</em><div><b data-t="c1a">Tourism ambassador of Kazakhstan</b><span data-t="c1b">Appointed by the Kazakh Tourism national company, announced at TBEX Asia 2026, a travel creators’ forum in Almaty.</span> <a href="https://steppenews.kz/news/tbex-asia-2026-kazakhstan/" target="_blank" rel="noopener">Steppe News</a> <a href="https://www.instagram.com/p/DcZMmv9iHhy/" target="_blank" rel="noopener">Instagram</a></div></li>
+<li><em>2026</em><div><b data-t="c2a">Invited to the White House</b><span data-t="c2b">A tour of the halls and the Oval Office, content filming and the Christmas tree lighting ceremony.</span> <a href="https://www.zakon.kz/stati/6541702-vstrechay-ssha-19letnego-kazakhstantsa-priglasili-v-belyy-dom-gde-on-uvidel-donalda-trampa.html" target="_blank" rel="noopener">Zakon.kz</a> <a href="https://www.instagram.com/p/DgbBdBzmr6Z/" target="_blank" rel="noopener">Instagram</a></div></li>
+<li><em>2026</em><div><b data-t="c3a">Partnership with Visit Qatar</b><span data-t="c3b">Ramadan in Qatar, told through its people and culture.</span> <a href="https://www.youtube.com/watch?v=NonjJz3Itm0" target="_blank" rel="noopener" data-t="c3c">Film on YouTube</a> <a href="https://www.instagram.com/p/DWB1-ABCD-S/" target="_blank" rel="noopener">Instagram</a></div></li>
+<li><em>2026</em><div><b data-t="c4a">Debut single Gəlin Bizə</b><span data-t="c4b">983K views on the video in three months.</span> <a href="https://www.youtube.com/watch?v=G1nGiQZuP5w" target="_blank" rel="noopener" data-t="c4c">Watch the video</a></div><img class="th" src="img/stage.jpg" alt="Omarito on stage with a microphone"></li>
+<li><em>2026</em><div><b data-t="c10">23rd in the world on TikTok</b><span data-t="c11">By followers, September 2026. Source: Social Blade top 30.</span> <a href="https://www.instagram.com/p/DdrOSXEIti5/" target="_blank" rel="noopener">Instagram</a></div><ol class="tp" start="22"><li><i>22</i>ESPN<s data-t="c12">61.1M</s></li><li class="me"><i>23</i>omari.to<s data-t="c13">60M</s></li><li><i>24</i>Kylie Jenner<s data-t="c14">59.6M</s></li></ol></li>
+<li><em>2024</em><div><b data-t="c5a">A reply from the Dominican president</b><span data-t="c5b">Luis Abinader followed Omarito on Instagram and commented on his video.</span><q data-t="c5d">“It would be a pleasure if you visited the Dominican Republic, but you run the risk of wanting to stay.”</q> <a href="https://www.zakon.kz/obshestvo/6429550-kazakhstanets-poluchil-lichnoe-priglashenie-ot-prezidenta-dominikany.html" target="_blank" rel="noopener">Zakon.kz</a></div><button type="button" class="cm"><img src="img/president.jpg" alt="Instagram comment in Spanish by Luis Abinader inviting Omar to the Dominican Republic"></button></li>
+</ul><dialog id="zoom"><img alt=""></dialog><script>{const z=document.getElementById('zoom'),m=z.firstChild;document.querySelectorAll('#gal button,#reg .cm').forEach(b=>b.onclick=()=>{const i=b.querySelector('img');m.src=i.src;m.alt=i.alt;z.showModal()});z.onclick=()=>z.close()}</script></section>
+
+<style>
+#trips .lead,#shows .lead{margin:14px 0 0;max-width:34em;font-size:20px}
+#list{margin-top:24px;max-width:520px;pointer-events:auto}
+#list button{display:flex;align-items:center;gap:18px;width:100%;min-height:66px;padding:8px 14px;border:0;border-top:2px solid var(--ink);background:none;color:inherit;font:700 clamp(19px,2vw,26px) Onest,Arial,sans-serif;text-align:left;cursor:pointer;transition:padding .25s}
+#list button img{width:48px;height:36px;object-fit:cover}
+#list button span{margin-left:auto;font-size:17px;font-weight:500}
+#list button:hover,#list button[aria-pressed=true]{padding-left:28px;background:#fff;color:#111}
+#film{margin-top:24px}
+@media(max-width:760px){#trips{padding-top:53vh}#list button{min-height:56px;background:rgb(255 255 255/.94);color:#111}}
+</style>
+<section id="trips"><h2 data-t="d1">Trips: films about six countries</h2><p class="lead" data-t="d2">Omarito Wow and other shoots. Pick a place and the Earth turns to it.</p><div id="list"></div><a class="btn" id="film" href="https://www.youtube.com/watch?v=NonjJz3Itm0" target="_blank" rel="noopener" data-t="d3">Watch the film</a></section>
+
+<style>
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,30px);margin-top:32px;pointer-events:auto}
+#cards a{background:#fff;color:#111;text-decoration:none;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+#cards a:hover{transform:translateY(-14px) rotate(-1.5deg)}
+#cards a:nth-child(2):hover{transform:translateY(-14px) rotate(1.5deg)}
+#cards img{width:100%;aspect-ratio:1.33;object-position:50% 30%;object-fit:cover}
+#cards b{font:800 clamp(20px,2vw,28px)/1.2 var(--h);padding:20px 22px 0}
+#cards p{margin:0;padding:8px 22px 26px}
+@media(max-width:760px){#cards{grid-template-columns:minmax(0,1fr)}#cards a{display:grid;grid-template-columns:38% 1fr;column-gap:0}#cards img{grid-row:1/3;height:100%;aspect-ratio:auto}#cards b{padding:16px 14px 0;align-self:end}#cards p{padding:6px 14px 16px;font-size:16px}}
+</style>
+<section id="shows"><h2 data-t="e1">Three shows of his own</h2><p class="lead" data-t="e2">Each one can be made with a brand.</p><div id="cards">
+<a href="https://www.tiktok.com/@omari.to" target="_blank" rel="noopener"><img src="img/world3d.jpg" alt="3D cartoon Omarito in a graduation cap, holding a small globe"><b>World</b><p data-t="e3">Languages and cultures in short videos. 199 videos on TikTok.</p></a>
+<a href="https://www.youtube.com/watch?v=uPCH8abY5UI" target="_blank" rel="noopener"><img src="img/wow3d.jpg" alt="3D cartoon Omarito in an explorer’s helmet with binoculars"><b>Wow</b><p data-t="e4">Travel show: Turkey, Azerbaijan, China. He goes where the flag sends him.</p></a>
+<a href="https://www.youtube.com/watch?v=aJuZJ8IGVr8" target="_blank" rel="noopener"><img src="img/chef3d.jpg" alt="3D cartoon Omarito in a chef’s hat with a plate of plov"><b>Chef</b><p data-t="e5">He cooks national dishes, from plov to couscous. 35 videos on TikTok.</p></a>
+</div></section>
+
+<style>
+#fmt{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+#fmt li{background:#fff;color:#111;padding:22px 20px 26px;font-size:17px;line-height:1.4}
+#fmt b{display:block;font:700 clamp(17px,1.4vw,21px)/1.25 var(--h);margin-bottom:10px;overflow-wrap:anywhere}
+#follow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px;pointer-events:auto}
+#follow a{display:flex;align-items:center;justify-content:center;gap:12px;min-height:68px;background:#fff;color:#111;font-weight:700;font-size:20px;text-decoration:none}#follow a:hover{background:#FFCD00}
+#follow svg{width:26px;height:26px;fill:currentColor}
+@media(max-width:560px){#follow{gap:8px}#follow a{font-size:15px;gap:7px;min-height:58px}#follow svg{width:20px;height:20px}}
+#call .acts{display:flex;flex-wrap:wrap;gap:12px;margin-left:auto}.btn.w{background:#fff;color:#111;border:0;font-family:inherit;cursor:pointer}
+#kit{width:min(1240px,100vw);max-width:none;height:100dvh;max-height:none;margin:0 auto;padding:0;border:0;background:#111;overflow-y:auto}#kit::backdrop{background:rgb(0 0 0/.86)}
+#kit div{position:sticky;top:0;display:flex;gap:10px;justify-content:flex-end;padding:10px;background:#111}#kit img{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-bottom:8px}
+@media(max-width:560px){#call .acts{margin:0;width:100%}.acts .btn{flex:1;padding-inline:10px}}
+#call{margin-top:16px;background:#111;color:#fff;padding:30px clamp(20px,3vw,44px);display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px;pointer-events:auto}
+#call strong{font:800 clamp(21px,2.4vw,34px)/1.2 var(--h);flex:1 1 380px}
+#call span{display:block;font-size:17px}
+@media(max-width:1100px){#fmt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#fmt{grid-template-columns:minmax(0,1fr);gap:10px}#fmt li{padding:16px 18px}#fmt b{margin-bottom:4px}#call strong{flex-basis:100%}}
+</style>
+<section id="brands"><h2 data-t="g0">How brands work with Omarito</h2>
+<ul id="fmt"><li><b data-t="g1a">Flag integration</b><span data-t="g1b">Your brand inside his best-known format. Reach in several countries at once.</span></li><li><b data-t="g2a">Show episode</b><span data-t="g2b">A World, Wow or Chef episode built around your story.</span></li><li><b data-t="g3a">Country series</b><span data-t="g3b">A trip in short videos and a YouTube film.</span></li><li><b data-t="g4a">Ambassador</b><span data-t="g4b">A long-term face of the brand on every platform.</span></li><li><b data-t="g5a">Stage and music</b><span data-t="g5b">Performances, hosting and event content.</span></li></ul>
+<div id="call"><strong><i data-t="g6">Which flag shall we pull for your brand?</i><span style="font:500 17px/1.5 Onest,Arial,sans-serif;margin-top:8px" data-t="g7">omarito@qstar.kz. Management: Qstar, Almaty</span></strong><span class="acts"><button type="button" class="btn w" id="kitb" data-t="g9">Media kit</button><a class="btn y" href="mailto:omarito@qstar.kz" data-t="g8">Write to the team</a></span></div><div id="follow"><a href="https://www.tiktok.com/@omari.to" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok</a><a href="https://www.instagram.com/omari.too/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a><a href="https://www.youtube.com/@Omari_to" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-youtube"/></svg>YouTube</a></div><dialog id="kit" aria-label="Media kit"><div><a class="btn y" href="Omarito_Media_Kit_2027.pdf" download data-t="g11">Download PDF</a><button type="button" class="btn w" data-t="g10">Close</button></div><img loading="lazy" src="kit/01.webp" width="1600" height="900" alt="Cover"><img loading="lazy" src="kit/02.webp" width="1600" height="900" alt="One flag the whole world understands"><img loading="lazy" src="kit/03.webp" width="1600" height="900" alt="Titles and recognition"><img loading="lazy" src="kit/04.webp" width="1600" height="900" alt="A president in the comments"><img loading="lazy" src="kit/05.webp" width="1600" height="900" alt="81.9M followers on five platforms"><img loading="lazy" src="kit/06.webp" width="1600" height="900" alt="Videos that travel past his own followers"><img loading="lazy" src="kit/07.webp" width="1600" height="900" alt="A young audience"><img loading="lazy" src="kit/08.webp" width="1600" height="900" alt="Three shows and a stage"><img loading="lazy" src="kit/09.webp" width="1600" height="900" alt="He shows a country from the inside"><img loading="lazy" src="kit/10.webp" width="1600" height="900" alt="Five ways to work together"><img loading="lazy" src="kit/11.webp" width="1600" height="900" alt="Contact: omarito@qstar.kz"></dialog><script>{const k=document.getElementById('kit');document.getElementById('kitb').onclick=()=>k.showModal();k.onclick=e=>{if(e.target===k||e.target.closest('button'))k.close()}}</script></section>
+</main>
+
+<script type="module">
+import * as T from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)');
+const C=[
+{k:'kz',hi:'SÄLEM',l:'kk',bg:'#00AFCA',w:'#FFFFFF',ink:'#111111',at:[48,67],t:{en:'Sälem is “hello” in Kazakh',ru:'Sälem — «привет» по-казахски',kk:'Sälem — қазақша «сәлем»'}},
+{k:'vn',hi:'CHÀO',l:'vi',bg:'#FFCD00',w:'#DA251D',ink:'#111111',at:[16,107],t:{en:'Chào is “hello” in Vietnamese',ru:'Chào — «привет» по-вьетнамски',kk:'Chào — вьетнамша «сәлем»'}},
+{k:'br',hi:'OLÁ',l:'pt',bg:'#009F4D',w:'#FEDD00',ink:'#111111',at:[-9,-53],t:{en:'Olá is “hello” in Portuguese',ru:'Olá — «привет» по-португальски',kk:'Olá — португалша «сәлем»'}},
+{k:'qa',hi:'مرحبا',l:'ar',bg:'#8A1538',w:'#FFFFFF',ink:'#FFFFFF',at:[25.3,51.2],t:{en:'Marhaba is “hello” in Arabic',ru:'Мархаба — «привет» по-арабски',kk:'Мархаба — арабша «сәлем»'}},
+{k:'mx',hi:'HOLA',l:'es',bg:'#FFFFFF',w:'#00804F',ink:'#111111',at:[24,-102],t:{en:'Hola is “hello” in Spanish',ru:'Hola — «привет» по-испански',kk:'Hola — испанша «сәлем»'}},
+{k:'tr',hi:'MERHABA',l:'tr',bg:'#E30A17',w:'#FFFFFF',ink:'#FFFFFF',at:[39,35],t:{en:'Merhaba is “hello” in Turkish',ru:'Merhaba — «привет» по-турецки',kk:'Merhaba — түрікше «сәлем»'}},
+{k:'us',hi:'HELLO',l:'en',bg:'#2F45B5',w:'#FFFFFF',ink:'#FFFFFF',at:[39,-98],t:{en:'Hello is “hello” in English',ru:'Hello — «привет» по-английски',kk:'Hello — ағылшынша «сәлем»'}},
+{k:'id',hi:'HALO',l:'id',bg:'#FF4B4B',w:'#FFFFFF',ink:'#111111',at:[-2,114],t:{en:'Halo is “hello” in Indonesian',ru:'Halo — «привет» по-индонезийски',kk:'Halo — индонезияша «сәлем»'}},
+{k:'cn',hi:'你好',l:'zh',bg:'#EE1C25',w:'#FFE600',ink:'#FFFFFF',at:[34,104],t:{en:'Nǐ hǎo is “hello” in Chinese',ru:'Ни хао — «привет» по-китайски',kk:'Ни хао — қытайша «сәлем»'}}];
+const yt='https://www.youtube.com/watch?v=';
+const TR=[['qa',{en:'Qatar',ru:'Катар',kk:'Катар'},12,[25.3,51.5],'NonjJz3Itm0','#8A1538','#FFFFFF'],['tr',{en:'Turkey',ru:'Турция',kk:'Түркия'},35,[39,35],'uPCH8abY5UI','#E30A17','#FFFFFF'],['az',{en:'Baku',ru:'Баку',kk:'Баку'},23,[40.4,49.9],'Gx0Gu9MoLUE','#00B5E2','#111111'],['cn',{en:'Guangzhou',ru:'Гуанчжоу',kk:'Гуанчжоу'},18,[23.1,113.3],'97PvHHgo78k','#FFD400','#111111'],['uz',{en:'Uzbekistan',ru:'Узбекистан',kk:'Өзбекстан'},3,[41.5,64.5],'KUGpsa2GLl0','#1EB53A','#111111'],['ae',{en:'Dubai',ru:'Дубай',kk:'Дубай'},4,[25.2,55.3],'JDEgQ2fJKN0','#FFFFFF','#111111']];
+
+const P5=[['TikTok',61.2,'','https://www.tiktok.com/@omari.to'],['Instagram',9.9,'','https://www.instagram.com/omari.too/'],['YouTube',8.26,'','https://www.youtube.com/@Omari_to'],['Snapchat',1.5,'≈'],['Threads',1,'≈','https://www.threads.com/@omari.too']];
+let L='en';
+const T0={n1:["About", "Кто он", "Ол кім"],
+n2:["Numbers", "Цифры", "Сандар"],
+n3:["Recognition", "Регалии", "Жетістіктер"],
+n4:["Trips", "Поездки", "Сапарлар"],
+n5:["Shows", "Шоу", "Шоулар"],
+n6:["For brands", "Брендам", "Брендтерге"],
+h1:["Omarito", "Омарито", "Омарито"],
+h2:["Polyglot creator with 81.9M followers", "Блогер‑полиглот, 81,9 млн подписчиков", "Блогер‑полиглот, 81,9 млн жазылушы"],
+h3:["Omar Aliyev, 20, from Almaty. He pulls a random flag and speaks the language of that country.", "Омар Алиев, 20 лет, Алматы. Вытягивает случайный флаг и говорит на языке этой страны.", "Омар Алиев, 20 жаста, Алматы. Кездейсоқ ту суырып, сол елдің тілінде сөйлейді."],
+h4:["Pull a flag", "Вытянуть флаг", "Ту суыру"],
+h5:["Work together", "Сотрудничать", "Серіктестік"],
+f1:["61.2M", "61,2 млн", "61,2 млн"],
+f2:["9.9M", "9,9 млн", "9,9 млн"],
+f3:["8.26M", "8,26 млн", "8,26 млн"],
+f4:["#23 in the world", "23‑й в мире", "Әлемде 23‑орын"],
+f5:["on TikTok, Sept 2026", "в TikTok, сентябрь 2026", "TikTok-та, 2026 қыркүйек"],
+f6:["Tourism ambassador", "Посол туризма", "Туризм елшісі"],
+f7:["of Kazakhstan", "Республики Казахстан", "Қазақстан Республикасы"],
+a1:["One flag the whole world understands", "Один флаг, и весь мир понимает", "Бір ту бүкіл әлемге түсінікті"],
+b1:["81.9M followers on five platforms", "81,9 млн подписчиков на пяти площадках", "Бес платформада 81,9 млн жазылушы"],
+b2:["312.9M", "312,9 млн", "312,9 млн"],
+b3:["TikTok views in 28 days", "просмотров в TikTok за 28 дней", "TikTok-та 28 күндегі қаралым"],
+b4:["82M", "82 млн", "82 млн"],
+b5:["Instagram views in 30 days", "просмотров в Instagram за 30 дней", "Instagram-да 30 күндегі қаралым"],
+b6:["871M", "871 млн", "871 млн"],
+b7:["TikTok likes in total", "лайков в TikTok за всё время", "TikTok-та жиналған лайк"],
+b8:["80.1%", "80,1%", "80,1%"],
+b9:["of TikTok viewers are 18‑34", "зрителей TikTok 18‑34 лет", "TikTok көрермені 18‑34 жаста"],
+b10:["Followers and likes as of 25 December 2026; Snapchat and Threads as of October 2026. Views and audience: TikTok Analytics, 20 September – 17 October, and Instagram Insights, 30 days to 18 October 2026. Audiences may overlap across platforms.", "Подписчики и лайки на 25 декабря 2026 года, Snapchat и Threads на октябрь 2026 года. Просмотры и аудитория: TikTok Analytics, 20 сентября – 17 октября, и Instagram Insights, 30 дней до 18 октября 2026 года. Аудитории площадок могут пересекаться.", "Жазылушылар мен лайктар 2026 жылғы 25 желтоқсандағы, Snapchat пен Threads 2026 жылғы қазандағы дерек. Қаралым мен аудитория: TikTok Analytics, 20 қыркүйек – 17 қазан, және Instagram Insights, 2026 жылғы 18 қазанға дейінгі 30 күн. Платформалардың аудиториясы қайталануы мүмкін."],
+c0:["Titles and recognition", "Регалии и признание", "Жетістіктер мен мойындау"],
+c1a:["Tourism ambassador of Kazakhstan", "Посол туризма Казахстана", "Қазақстанның туризм елшісі"],
+c1b:["Appointed by the Kazakh Tourism national company, announced at TBEX Asia 2026, a travel creators’ forum in Almaty.", "Назначила национальная компания Kazakh Tourism, объявили на форуме тревел-блогеров TBEX Asia 2026 в Алматы.", "Kazakh Tourism ұлттық компаниясы тағайындады, Алматыдағы TBEX Asia 2026 тревел-блогерлер форумында жарияланды."],
+c2a:["Invited to the White House", "Приглашение в Белый дом", "Ақ үйге шақыру"],
+c2b:["A tour of the halls and the Oval Office, content filming and the Christmas tree lighting ceremony.", "Экскурсия по залам и Овальному кабинету, съёмка контента и церемония зажжения рождественской ёлки.", "Залдар мен Сопақ кабинетке экскурсия, контент түсіру және Рождество шыршасының шамдарын жағу рәсімі."],
+c3a:["Partnership with Visit Qatar", "Сотрудничество с Visit Qatar", "Visit Qatar-мен серіктестік"],
+c3b:["Ramadan in Qatar, told through its people and culture.", "Рамадан в Катаре через людей и культуру.", "Катардағы Рамазан: адамдары мен мәдениеті арқылы."],
+c3c:["Film on YouTube", "Фильм на YouTube", "YouTube-тағы фильм"],
+c4a:["Debut single Gəlin Bizə", "Дебютный сингл Gəlin Bizə", "Gəlin Bizə дебют синглі"],
+c4b:["983K views on the video in three months.", "983 тыс. просмотров клипа за три месяца.", "Клип үш айда 983 мың рет қаралды."],
+c4c:["Watch the video", "Смотреть клип", "Клипті көру"],
+c7:["Tourism ambassador of Kazakhstan", "Посол туризма Казахстана", "Қазақстанның туризм елшісі"],
+c8:["White House press room", "Пресс-центр Белого дома", "Ақ үйдің баспасөз залы"],
+c9:["Qatar with Visit Qatar", "Катар вместе с Visit Qatar", "Visit Qatar-мен бірге Катарда"],
+c5d:["“It would be a pleasure if you visited the Dominican Republic, but you run the risk of wanting to stay.”", "«Было бы приятно, если бы ты приехал в Доминиканскую Республику, но есть риск, что захочешь остаться»", "«Доминикан Республикасына келсең, қуанар едік, бірақ сонда қалып қойғың келуі мүмкін»"],
+c10:["23rd in the world on TikTok", "23‑е место в мире в TikTok", "TikTok-та әлемде 23‑орын"],
+c11:["By followers, September 2026. Source: Social Blade top 30.", "По числу подписчиков, сентябрь 2026 года. Источник: топ‑30 Social Blade.", "Жазылушылар саны бойынша, 2026 жылғы қыркүйек. Дереккөз: Social Blade топ‑30."],
+c12:["61.1M", "61,1 млн", "61,1 млн"],
+c13:["60M", "60 млн", "60 млн"],
+c14:["59.6M", "59,6 млн", "59,6 млн"],
+c6:["At the White House, Washington", "У Белого дома, Вашингтон", "Ақ үйдің алдында, Вашингтон"],
+c5a:["A reply from the Dominican president", "Ответ президента Доминиканы", "Доминикана президентінің жауабы"],
+c5b:["Luis Abinader followed Omarito on Instagram and commented on his video.", "Луис Абинадер подписался на Омарито в Instagram и оставил комментарий под роликом.", "Луис Абинадер Instagram-да Омаритоға жазылып, ролигіне пікір қалдырды."],
+d1:["Trips: films about six countries", "Поездки: фильмы о шести странах", "Сапарлар: алты ел туралы фильмдер"],
+d2:["Omarito Wow and other shoots. Pick a place and the Earth turns to it.", "Проект Omarito Wow и другие съёмки. Выберите место, и Земля повернётся к нему.", "Omarito Wow жобасы және басқа түсірілімдер. Жерді таңдаңыз, глобус соған бұрылады."],
+d3:["Watch the film", "Смотреть фильм", "Фильмді көру"],
+e1:["Three shows of his own", "Три собственных шоу", "Үш авторлық шоу"],
+e2:["Each one can be made with a brand.", "Каждое можно сделать вместе с брендом.", "Әрқайсысын брендпен бірге жасауға болады."],
+e3:["Languages and cultures in short videos. 199 videos on TikTok.", "Языки и культуры в коротких видео. 199 роликов в TikTok.", "Қысқа видеолардағы тілдер мен мәдениеттер. TikTok-та 199 ролик."],
+e4:["Travel show: Turkey, Azerbaijan, China. He goes where the flag sends him.", "Тревел-шоу: Турция, Азербайджан, Китай. Едет туда, куда отправит флаг.", "Тревел-шоу: Түркия, Әзербайжан, Қытай. Ту қайда бағыттаса, сонда барады."],
+e5:["He cooks national dishes, from plov to couscous. 35 videos on TikTok.", "Готовит национальные блюда, от плова до кускуса. 35 роликов в TikTok.", "Палаудан кускусқа дейін ұлттық тағамдар әзірлейді. TikTok-та 35 ролик."],
+g0:["How brands work with Omarito", "Как бренду работать с Омарито", "Омаритомен қалай жұмыс істеуге болады"],
+g1a:["Flag integration", "Интеграция с флагом", "Тумен интеграция"],
+g1b:["Your brand inside his best-known format. Reach in several countries at once.", "Бренд внутри самого узнаваемого формата. Охват сразу в нескольких странах.", "Бренд ең танымал форматтың ішінде. Бірден бірнеше елді қамтиды."],
+g2a:["Show episode", "Выпуск шоу", "Шоу шығарылымы"],
+g2b:["A World, Wow or Chef episode built around your story.", "Эпизод World, Wow или Chef вокруг вашей истории.", "Сіздің тарихыңызға құрылған World, Wow немесе Chef эпизоды."],
+g3a:["Country series", "Серия о стране", "Ел туралы серия"],
+g3b:["A trip in short videos and a YouTube film.", "Поездка в коротких видео и фильме для YouTube.", "Сапар туралы қысқа видеолар мен YouTube фильмі."],
+g4a:["Ambassador", "Амбассадор", "Амбассадор"],
+g4b:["A long-term face of the brand on every platform.", "Лицо бренда надолго и на всех площадках.", "Барлық платформада брендтің ұзақ мерзімді жүзі."],
+g5a:["Stage and music", "Сцена и музыка", "Сахна және музыка"],
+g5b:["Performances, hosting and event content.", "Выступления, ведение, контент с события.", "Өнер көрсету, жүргізу, іс-шарадан контент."],
+g6:["Which flag shall we pull for your brand?", "Какой флаг вытянем для вашего бренда?", "Сіздің брендіңіз үшін қай туды суырамыз?"],
+g7:["omarito@qstar.kz. Management: Qstar, Almaty", "omarito@qstar.kz. Менеджмент: Qstar, Алматы", "omarito@qstar.kz. Менеджмент: Qstar, Алматы"],
+g9:["Media kit", "Медиакит", "Медиакит"],
+g11:["Download PDF", "Скачать PDF", "PDF жүктеу"],
+g10:["Close", "Закрыть", "Жабу"],
+g8:["Write to the team", "Написать команде", "Командаға жазу"]};
+const num=v=>v.toFixed(v===8.26?2:1);
+function texts(l){L=l;const n={en:0,ru:1,kk:2}[l];document.documentElement.lang=l;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T0[e.dataset.t][n]);
+ document.querySelectorAll('#lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ $('bars').innerHTML=P5.map(p=>`<a class="r"${p[3]?` href="${p[3]}" target="_blank" rel="noopener"`:''}><span>${p[0]}</span><i style="width:${p[1]/61.2*100}%"></i><span>${p[2]}${l==='en'?num(p[1])+'M':num(p[1]).replace('.',',')+' млн'}</span></a>`).join('')}
+/* цвет, слово, раскраска страницы */
+let bgNow=C[0].bg;$('bg').style.background=bgNow;
+function paint(bg,ink,x,y){const b=$('bg2');if(bg===bgNow)return;$('bg').style.background=bgNow;b.style.background=bg;bgNow=bg;document.body.style.background=bg;document.documentElement.style.setProperty('--ink',ink);document.documentElement.style.setProperty('--bgc',bg);
+ if(calm.matches){$('bg').style.background=bg;return}
+ b.animate([{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)*1.1}px at ${x}px ${y}px)`}],{duration:850,easing:'cubic-bezier(.6,0,.2,1)'}).finished.then(()=>{$('bg').style.background=bgNow}).catch(()=>{})}
+function fit(){const h=$('hi');h.style.fontSize='200px';const w=[...h.children].reduce((a,e)=>a+e.offsetWidth,0)||1;const m=innerWidth<760;h.style.fontSize=Math.min(200*innerWidth*(m?.9:.9)/w,innerHeight*(m?.2:.46))+'px'}
+function word(c){const h=$('hi');h.lang=c.l;document.documentElement.style.setProperty('--word',c.w);h.classList.remove('go');
+ if(c.l==='ar'){h.innerHTML=`<span style="--i:1">${c.hi}</span>`;h.style.letterSpacing='0'}else{h.innerHTML=[...c.hi].map((x,i)=>`<span style="--i:${i}">${x}</span>`).join('');h.style.letterSpacing=''}
+ fit();void h.offsetWidth;h.classList.add('go')}
+word(C[0]);document.fonts?.ready.then(fit);document.fonts?.addEventListener?.('loadingdone',fit);
+
+/* сцена */
+let api=null;
+try{
+const cv=$('globe'),R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'});
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+const S=new T.Scene(),cam=new T.PerspectiveCamera(26,1,.1,60);cam.position.z=9;
+const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+S.add(new T.HemisphereLight('#ffffff','#9db8ff',.9));
+const sun=new T.DirectionalLight('#fff4df',2.3);sun.position.set(-3.5,5,6);sun.castShadow=true;sun.shadow.mapSize.set(innerWidth<760?1024:2048,innerWidth<760?1024:2048);Object.assign(sun.shadow.camera,{left:-3,right:3,top:3,bottom:-3,near:1,far:16});sun.shadow.bias=-.0006;sun.shadow.normalBias=.02;S.add(sun);
+const place=new T.Group(),tilt=new T.Group(),G=new T.Group();S.add(place);place.add(tilt);tilt.add(G);
+const mat=(c,o={})=>{const {env=.45,...r}=o;const m=new T.MeshPhysicalMaterial({color:c,roughness:.5,clearcoat:.35,clearcoatRoughness:.4,...r});m.envMapIntensity=env;return m};
+const sea=new T.Mesh(new T.SphereGeometry(1,96,64),mat('#1674E8',{roughness:.34,clearcoat:.7,clearcoatRoughness:.38,env:.5}));sea.receiveShadow=true;G.add(sea);
+const green=mat('#62D14E'),white=mat('#FFFFFF');
+const V=(lat,lng,r=1)=>{const p=(90-lat)*Math.PI/180,t=(90-lng)*Math.PI/180;return new T.Vector3(r*Math.sin(p)*Math.cos(t),r*Math.cos(p),r*Math.sin(p)*Math.sin(t))};
+const J=await(await fetch('earth.json')).json(),raw=Uint8Array.from(atob(J.data),c=>c.charCodeAt(0)).buffer;
+const load=new T.TextureLoader(),tex={};const flagTex=k=>tex[k]??=(()=>{const t=load.load('img/'+k+'.png');t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t})();
+const land={};
+for(const m of J.parts){const g=new T.BufferGeometry(),p=Float32Array.from(new Int16Array(raw,m.p,m.pn),v=>v/32767*1.2);
+ g.setAttribute('position',new T.BufferAttribute(p,3));g.setIndex(new T.BufferAttribute(m.u32?new Uint32Array(raw,m.i,m.in):new Uint16Array(raw,m.i,m.in),1));g.computeVertexNormals();{const n=g.attributes.normal.array;for(let i=0;i<p.length;i+=3){const L=Math.hypot(p[i],p[i+1],p[i+2]),d=(n[i]*p[i]+n[i+1]*p[i+1]+n[i+2]*p[i+2])/L;if(d>.55){n[i]=p[i]/L;n[i+1]=p[i+1]/L;n[i+2]=p[i+2]/L}}}
+ const o=new T.Mesh(g,m.name==='ice'?white:green);o.receiveShadow=o.castShadow=true;
+ if(m.uv){const [a,b,c,d]=m.uv,u=new Float32Array(p.length/3*2);for(let i=0;i<p.length/3;i++){const x=p[i*3],y=p[i*3+1],z=p[i*3+2],r=Math.hypot(x,y,z);u[i*2]=Math.min(1,Math.max(0,(Math.atan2(x,z)*180/Math.PI-a)/(c-a)));u[i*2+1]=Math.min(1,Math.max(0,(Math.asin(y/r)*180/Math.PI-b)/(d-b)))}
+  g.setAttribute('uv',new T.BufferAttribute(u,2));land[m.name]={o,up:0,to:0}}
+ G.add(o)}
+/* облака */
+const sky=new T.Group();tilt.add(sky);{const ball=new T.SphereGeometry(1,20,14),cm=mat('#FFFFFF',{roughness:.85,clearcoat:0,env:.7});let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let i=0;i<13;i++){const c=new T.Group(),p=V(rnd()*110-50,i*27.7+rnd()*12,1.17);for(const [x,y,z,r] of [[0,0,0,.06],[.065,-.012,0,.045],[-.065,-.014,0,.043],[.028,.03,.01,.042],[-.03,.022,-.01,.04]]){const b=new T.Mesh(ball,cm);b.position.set(x,y,z);b.scale.set(r,r*.85,r);b.castShadow=true;c.add(b)}
+  c.position.copy(p);c.lookAt(p.clone().multiplyScalar(2));c.scale.setScalar(.75+rnd()*.6);sky.add(c)}}
+/* самолёт */
+const fly=new T.Group();tilt.add(fly);const jet=new T.Group();{const W=mat('#FFFFFF',{roughness:.3}),Rr=mat('#FF3B57'),Y=mat('#FFC72C');const add=(g,m,p,r,s)=>{const o=new T.Mesh(g,m);o.position.set(...p);if(r)o.rotation.set(...r);if(s)o.scale.set(...s);o.castShadow=true;jet.add(o);return o};
+ add(new T.CapsuleGeometry(.034,.13,8,20),W,[0,0,0],[0,0,Math.PI/2]);add(new T.BoxGeometry(.05,.009,.27),Y,[.002,-.004,0]);add(new T.BoxGeometry(.03,.008,.11),Y,[-.085,.012,0]);add(new T.BoxGeometry(.036,.058,.008),Rr,[-.088,.034,0]);
+ add(new T.SphereGeometry(.018,16,12),mat('#1B2B4B',{roughness:.1}),[.07,.017,0],null,[1.1,.7,1.2])}
+const bannerG=new T.PlaneGeometry(.26,.13,16,4),bannerM=new T.MeshStandardMaterial({side:T.DoubleSide,roughness:.7,map:flagTex('kz')}),banner=new T.Mesh(bannerG,bannerM);banner.position.set(-.29,.012,0);jet.add(banner);const jetP=new T.Group();jetP.position.set(0,0,1.36);jetP.add(jet);fly.add(jetP);fly.rotation.set(.5,0,.35);
+/* флажок на карте */
+const pin=new T.Group();S.add(pin);const pole=new T.Mesh(new T.CylinderGeometry(.008,.008,1,10),mat('#F7F1E4',{roughness:.35}));pole.position.y=.5;pole.castShadow=true;const knob=new T.Mesh(new T.SphereGeometry(.022,18,14),mat('#FFC72C',{metalness:.5,roughness:.2}));knob.position.y=1;const clothG=new T.PlaneGeometry(1,.7,26,14);clothG.translate(.5,0,0);const cloth=new T.Mesh(clothG,new T.MeshStandardMaterial({side:T.DoubleSide,roughness:.65,map:flagTex('kz')}));cloth.castShadow=true;const pinIn=new T.Group();pin.add(pinIn);const poleG=new T.Group();poleG.add(pole);pinIn.add(poleG,knob,cloth);const base=clothG.attributes.position.array.slice(),bb=bannerG.attributes.position.array.slice();
+/* маршрут из Алматы */
+const dots=[];{const g=new T.SphereGeometry(.0105,12,10),m=new T.MeshBasicMaterial({color:'#FFFFFF'});for(let i=0;i<44;i++){const o=new T.Mesh(g,m);o.visible=false;G.add(o);dots.push(o)}}
+const home=V(43.2,76.9);
+let ry=-1.2,rx=.2,ty=0,tx=0,vy=0,drag=null,at=C[0].at,pinV=V(...at),t0=-9,active='kz',spin=null,pose={x:0,y:0,s:1},auto=0;
+const ease=t=>1-Math.pow(1-t,4),back=t=>1+2.7*Math.pow(t-1,3)+1.7*Math.pow(t-1,2);
+let clock=0;
+function go(ll,flag,key,turns=1){at=ll;pinV=V(...ll);active=key;for(const k in land){const L=land[k];L.to=k===key?1:0;L.o.material=k===key?(L.m??=mat('#FFFFFF',{map:flagTex(k),roughness:.55,env:.3})):green}
+ const want=-ll[1]*Math.PI/180;let d=(want-ry)%(2*Math.PI);if(d>0)d-=2*Math.PI;if(turns===0){if(d<-Math.PI)d+=2*Math.PI}else if(d>-2.2)d-=2*Math.PI;
+ spin={a:ry,b:ry+d,c:rx,d:T.MathUtils.clamp((ll[0]-27)*Math.PI/180,-.75,.6),t:clock,len:calm.matches?.001:turns?2.1:1.3};vy=0;t0=clock+spin.len*.78;cloth.material.map=flagTex(flag);bannerM.map=flagTex(flag);
+ const a=home.clone().normalize(),b=pinV.clone().normalize(),w=a.angleTo(b);dots.forEach((o,i)=>{const u=(i+1)/(dots.length+1);if(w<.12){o.userData.u=9;return}o.userData.u=u;const p=a.clone().multiplyScalar(Math.sin((1-u)*w)/Math.sin(w)).add(b.clone().multiplyScalar(Math.sin(u*w)/Math.sin(w)));o.position.copy(p.multiplyScalar(1.025+Math.sin(u*Math.PI)*Math.min(.42,w*.24)))})}
+function size(){const w=innerWidth,h=cv.parentNode.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio,w<760?1.75:2));R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();fit()}
+const secs=['hero','about','numbers','regalia','trips','shows','brands'].map($),FLAG=[1,1,0,0,1,0,0];
+function poses(){const a=cam.aspect,H=2*Math.tan(13*Math.PI/180)*9,W=H*a;return a<.85?[{x:-W*.14,y:H*.085,s:Math.min(W*.46,H*.235)},{x:0,y:H*.14,s:W*.37},{x:0,y:H*.15,s:W*.37},{x:W*.2,y:H*.95,s:W*.3},{x:0,y:H*.16,s:W*.36},{x:W*.5,y:H*.56,s:W*.4},{x:0,y:H*.95,s:W*.4}]:[{x:-W*.02,y:-H*.17,s:H*.42},{x:W*.285,y:-H*.05,s:Math.min(H*.36,W*.18)},{x:W*.29,y:-H*.075,s:Math.min(H*.335,W*.185)},{x:W*.44,y:H*1.05,s:H*.3},{x:W*.27,y:-H*.09,s:Math.min(H*.35,W*.205)},{x:W*.4,y:H*.24,s:H*.32},{x:W*.36,y:H*.34,s:H*.26}]}
+const q=new T.Vector3(),up=new T.Vector3(),yy=new T.Vector3(0,1,0);let first=true;
+function frame(dt){clock+=dt;const P=poses();let i=0;const mid=scrollY+innerHeight*.5;for(let k=0;k<secs.length;k++)if(mid>=secs[k].offsetTop)i=k;
+ const s0=secs[i],s1=secs[i+1];let f=s1?T.MathUtils.smoothstep(scrollY,s1.offsetTop-innerHeight*.85,s1.offsetTop-innerHeight*.1):0;if(!s1)f=0;const A=P[i],B=P[Math.min(i+1,6)];const g=first?1:1-Math.exp(-dt*7);
+ for(const k of['x','y','s'])pose[k]+=(A[k]+(B[k]-A[k])*f-pose[k])*g;first=false;
+ if(spin){const t=Math.min(1,(clock-spin.t)/spin.len),e=ease(t);ry=spin.a+(spin.b-spin.a)*e;rx=spin.c+(spin.d-spin.c)*e;if(t>=1){spin=null;auto=0}}
+ else if(!drag){ry+=vy*dt;vy*=Math.exp(-dt*2.2);if(!calm.matches){auto+=dt;ry+=Math.sin(auto*.45)*.0009}}
+ place.position.set(pose.x,pose.y+(calm.matches?0:Math.sin(clock*.9)*.02),0);place.scale.setScalar(pose.s);place.rotation.y=-Math.atan(pose.x/9);tilt.rotation.x=rx;G.rotation.y=ry;sky.rotation.y=ry*.92+clock*.03;
+ fly.rotation.y=clock*.42;jet.rotation.x=-.35+Math.sin(clock*1.3)*.12;jetP.position.z=1.36;
+ for(const k in land){const L=land[k];L.up+=(L.to*(clock>t0-.35?1:0)-L.up)*(1-Math.exp(-dt*7));L.o.scale.setScalar(1+L.up*.045)}
+ const pt=calm.matches?1:T.MathUtils.clamp((clock-t0)/.75,0,1),pk=pt?Math.max(0,back(pt)):0;
+ scene:{G.updateWorldMatrix(true,false);q.copy(pinV).multiplyScalar(1.03).applyMatrix4(G.matrixWorld);up.copy(pinV).transformDirection(G.matrixWorld);const vis=up.z>-.12;pin.visible=vis&&pk>.01&&!!FLAG[f>.45?Math.min(i+1,6):i];pin.position.copy(q);up.multiplyScalar(.5).add(yy).normalize();pin.quaternion.setFromUnitVectors(yy,up);const u=pose.s*.54;pinIn.scale.setScalar(u*pk);poleG.scale.y=1;cloth.position.y=.66;cloth.scale.setScalar(.74)}
+ const a=clothG.attributes.position.array;for(let j=0;j<a.length;j+=3){const x=base[j];a[j+2]=Math.sin(x*6.5-clock*6)*.075*x;a[j+1]=base[j+1]+Math.sin(x*5-clock*5)*.03*x}clothG.attributes.position.needsUpdate=true;clothG.computeVertexNormals();
+ const b=bannerG.attributes.position.array;for(let j=0;j<b.length;j+=3){const x=.13-bb[j];b[j+2]=Math.sin(x*26-clock*9)*.05*x*2}bannerG.attributes.position.needsUpdate=true;
+ const dr=T.MathUtils.clamp((clock-t0+.9)/1.1,0,1);dots.forEach(o=>{o.visible=o.userData.u<dr;});
+ R.render(S,cam)}
+size();addEventListener('resize',size);
+let last=0;const loop=t=>{const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!document.hidden)frame(dt);requestAnimationFrame(loop)};
+go(C[0].at,'kz','kz');requestAnimationFrame(loop);
+/* вращение рукой */
+const hit=e=>{const r=cv.getBoundingClientRect(),v=place.position.clone().project(cam),x=(v.x+1)/2*r.width,y=(1-v.y)/2*r.height,k=pose.s/(2*Math.tan(13*Math.PI/180)*9)*r.height;return Math.hypot(e.clientX-x,e.clientY-y)<k};
+addEventListener('pointerdown',e=>{if(e.target.closest('a,button')||!hit(e))return;drag={x:e.clientX,y:e.clientY,m:e.pointerType};spin=null;vy=0;if(e.pointerType==='mouse')e.preventDefault()});
+addEventListener('pointermove',e=>{if(!drag){document.body.style.cursor=e.pointerType==='mouse'&&!e.target.closest('a,button')&&hit(e)?'grab':'';return}const d=e.clientX-drag.x;ry+=d*.006;vy=d*.3;if(drag.m==='mouse')rx=T.MathUtils.clamp(rx+(e.clientY-drag.y)*.004,-.9,.9);drag.x=e.clientX;drag.y=e.clientY});
+for(const n of['pointerup','pointercancel'])addEventListener(n,()=>drag=null);
+api={go,frame:d=>frame(d),sim(d){const r=R.render;R.render=()=>{};frame(d);R.render=r}};
+}catch(e){console.error(e);$('globe').style.display='none'}
+
+/* управление */
+let bag=[],cur=0;
+$('pull').onclick=e=>{if(!bag.length)bag=C.map((_,i)=>i).filter(i=>i!==cur).reverse();cur=bag.pop();const c=C[cur],r=$('pull').getBoundingClientRect();paint(c.bg,c.ink,r.left+r.width/2,r.top+r.height/2);word(c);$('what').textContent=c.t[L];api?.go(c.at,c.k,c.k)};
+let sel=0;function rows(){$('list').innerHTML=TR.map((t,i)=>`<button type="button" aria-pressed="${i===sel}" data-i="${i}"><img src="img/${t[0]}.png" alt="">${t[1][L]}<span>${t[2]} ${L==='en'?'min':'мин'}</span></button>`).join('')}
+function lang(l,save){texts(l);rows();$('what').textContent=C[cur].t[l];if(save)try{localStorage.setItem('omarito-lang',l)}catch(e){}}
+$('lg').onclick=e=>{const b=e.target.closest('button');if(b)lang(b.dataset.l,1)};
+const menu=o=>{$('nav').classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)};
+$('menu').onclick=()=>menu(!$('nav').classList.contains('open'));$('links').onclick=()=>menu(false);addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+{let l='en';try{l=localStorage.getItem('omarito-lang')||'en'}catch(e){}lang(['en','ru','kk'].includes(l)?l:'en')}
+function trip(i,x,y){sel=i;const t=TR[i];document.querySelectorAll('#list button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('film').href=yt+t[4];paint(t[5],t[6],x,y);api?.go(t[3],t[0],t[0],0)}
+$('list').onclick=e=>{const b=e.target.closest('button');if(b)trip(+b.dataset.i,e.clientX||innerWidth/2,e.clientY||innerHeight/2)};
+let zone='hero';
+function scr(){const h=innerHeight;document.querySelector('nav').classList.toggle('on',scrollY>h*.6);const p=Math.min(1,scrollY/(h*.7));$('wordbox').style.opacity=1-p;$('wordbox').style.transform=`translateY(${-p*18}vh)`;$('manbox').style.transform=`translateX(${p*45}vw)`;$('manbox').style.opacity=1-p*.6;$('manbox').style.visibility=p>=1?'hidden':'visible';
+ const m=scrollY+h*.5;let z='hero';for(const k of['about','numbers','regalia','trips','shows','brands'])if(m>=$(k).offsetTop)z=k;if(z===zone)return;zone=z;const x=innerWidth/2,y=h;
+ if(z==='hero'){const c=C[cur];paint(c.bg,c.ink,x,0);api?.go(c.at,c.k,c.k,0)}if(z==='trips')trip([...document.querySelectorAll('#list button')].findIndex(b=>b.getAttribute('aria-pressed')==='true'),x,y);if(z==='shows')paint('#FF7A2F','#111111',x,y);if(z==='brands')paint('#00AFCA','#111111',x,y);if(z==='about'){paint('#FFCD00','#111111',x,y);api?.go(C[0].at,'kz','kz',0)}if(z==='numbers'){paint('#2F45B5','#FFFFFF',x,y);api?.go([43.2,76.9],'kz','',0)}if(z==='regalia')paint('#FFFFFF','#111111',x,y)}
+addEventListener('scroll',scr,{passive:true});scr();
+window.__api=api;
+</script>
+</body>
+</html>
